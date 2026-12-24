@@ -4,7 +4,7 @@ Backup AI MCP — MEOK AI Labs. File backup scheduling, verification, retention 
 
 import sys, os
 
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json, re, hashlib, shutil
 from datetime import datetime, timezone, timedelta
