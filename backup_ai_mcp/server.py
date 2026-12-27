@@ -62,7 +62,7 @@ def create_backup_plan(
     frequency: str = "daily",
     retention_days: int = 30,
     api_key: str = "",
-) -> str:
+) -> dict:
     """Create a backup plan following 3-2-1 rule (3 copies, 2 media types, 1 offsite).
 
     Behavior:
@@ -133,7 +133,7 @@ def create_backup_plan(
 
 
 @mcp.tool()
-def verify_backup(backup_path: str, api_key: str = "") -> str:
+def verify_backup(backup_path: str, api_key: str = "") -> dict:
     """Verify backup integrity using hash comparison.
 
     Behavior:
@@ -193,7 +193,7 @@ def verify_backup(backup_path: str, api_key: str = "") -> str:
 
 
 @mcp.tool()
-def list_backups(directory: str = "backup", api_key: str = "") -> str:
+def list_backups(directory: str = "backup", api_key: str = "") -> dict:
     """List available backups in a directory.
 
     Behavior:
@@ -256,7 +256,7 @@ def list_backups(directory: str = "backup", api_key: str = "") -> str:
 
 
 @mcp.tool()
-def calculate_backup_size(source_path: str, api_key: str = "") -> str:
+def calculate_backup_size(source_path: str, api_key: str = "") -> dict:
     """Calculate estimated backup size and time.
 
     Behavior:
@@ -323,7 +323,7 @@ def calculate_backup_size(source_path: str, api_key: str = "") -> str:
 @mcp.tool()
 def retention_policy(
     files: str, compliance_type: str = "soc2", api_key: str = ""
-) -> str:
+) -> dict:
     """Generate retention policy for compliance (SOC2, GDPR, HIPAA).
 
     Behavior:
